@@ -3,19 +3,23 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
+import Experience from './components/Experience';
 import Projects from './components/Projects';
+import Achievements from './components/Achievements';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-background font-sans selection:bg-zinc-800 selection:text-zinc-200">
+    <div className="min-h-screen bg-background font-sans selection:bg-foreground selection:text-background">
       <Navbar />
       <main>
         <Hero />
         <About />
         <Skills />
+        <Experience />
         <Projects />
+        <Achievements />
         <Contact />
       </main>
       <Footer />

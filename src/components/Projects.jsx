@@ -1,28 +1,28 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, ArrowUpRight } from 'lucide-react';
 
 const Projects = () => {
   const projects = [
     {
-      title: 'Job Portal',
-      status: 'In Progress',
-      description: 'Full-stack platform connecting employers and job seekers with a seamless interface.',
+      title: 'ClimateShield AI',
+      subtitle: 'AI Shield for Gig Workers',
+      description: 'AI-powered system predicting income risks for gig workers. Features real-time dashboards with analytics and simulation for live scenario analysis.',
+      tech: ['React.js', 'Node.js', 'AI Models', 'Data Analytics'],
+      links: { github: '#', demo: '#' },
+    },
+    {
+      title: 'Full-Stack Job Portal',
+      subtitle: 'Career Platform',
+      description: 'A robust platform connecting employers and job seekers. Implemented REST APIs, secure authentication, and performance optimization.',
       tech: ['Next.js', 'Express.js', 'MongoDB'],
       links: { github: '#', demo: '#' },
     },
     {
       title: 'Car Rental System',
-      status: 'Completed',
-      description: 'Comprehensive booking system with secure authentication and inventory management.',
+      subtitle: 'Booking Platform',
+      description: 'Comprehensive car rental booking system featuring authentication and RESTful API integration for inventory management.',
       tech: ['React.js', 'Spring Boot', 'MySQL'],
-      links: { github: '#', demo: '#' },
-    },
-    {
-      title: 'WhatsApp Bot',
-      status: 'Completed',
-      description: 'Automation bot designed for high-volume messaging and customer interaction.',
-      tech: ['A360', 'UI Path'],
       links: { github: '#', demo: '#' },
     },
   ];
@@ -40,42 +40,56 @@ const Projects = () => {
             <span className="w-8 h-[2px] bg-foreground"></span> Projects
           </h2>
 
-          <div className="grid gap-8">
+          <div className="grid gap-12">
             {projects.map((project, index) => (
               <motion.div
                 key={project.title}
-                whileHover={{ y: -5 }}
-                className="group relative p-8 rounded-2xl bg-card border border-border hover:border-foreground/20 transition-all"
+                whileHover={{ y: -10 }}
+                className="group relative grid md:grid-cols-5 gap-8 p-8 rounded-3xl bg-card border border-border hover:border-foreground/20 transition-all shadow-xl shadow-background/50"
               >
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-muted mb-2 block">
-                      {project.status}
+                <div className="md:col-span-3">
+                  <div className="flex items-center gap-3 mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+                      {project.subtitle}
                     </span>
-                    <h3 className="text-2xl font-bold group-hover:text-foreground/90 transition-colors">
-                      {project.title}
-                    </h3>
                   </div>
-                  <div className="flex gap-4">
-                    <a href={project.links.github} className="text-muted hover:text-foreground transition-colors">
-                      <Github size={20} />
-                    </a>
-                    <a href={project.links.demo} className="text-muted hover:text-foreground transition-colors">
-                      <ExternalLink size={20} />
-                    </a>
+                  <h3 className="text-3xl font-bold mb-4 flex items-center gap-2 group-hover:text-foreground transition-colors">
+                    {project.title}
+                    <ArrowUpRight size={20} className="text-muted group-hover:text-foreground group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                  </h3>
+                  <p className="text-muted text-lg mb-8 leading-relaxed">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((t) => (
+                      <span key={t} className="text-xs font-semibold px-3 py-1 rounded-full bg-background border border-border text-muted">
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 </div>
                 
-                <p className="text-muted mb-6 max-w-xl">
-                  {project.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((t) => (
-                    <span key={t} className="text-xs font-medium px-2 py-1 rounded bg-background border border-border text-muted">
-                      {t}
-                    </span>
-                  ))}
+                <div className="md:col-span-2 flex flex-col justify-between items-end border-l border-border/50 pl-8">
+                  <div className="flex gap-4">
+                    <motion.a 
+                      whileHover={{ scale: 1.1 }}
+                      href={project.links.github} 
+                      className="p-3 rounded-full bg-background border border-border text-muted hover:text-foreground hover:border-foreground transition-all"
+                    >
+                      <Github size={20} />
+                    </motion.a>
+                    <motion.a 
+                      whileHover={{ scale: 1.1 }}
+                      href={project.links.demo} 
+                      className="p-3 rounded-full bg-background border border-border text-muted hover:text-foreground hover:border-foreground transition-all"
+                    >
+                      <ExternalLink size={20} />
+                    </motion.a>
+                  </div>
+                  
+                  <div className="hidden md:block text-[100px] font-black text-foreground/[0.03] select-none absolute right-8 bottom-0 -z-10 group-hover:text-foreground/[0.05] transition-colors">
+                    0{index + 1}
+                  </div>
                 </div>
               </motion.div>
             ))}

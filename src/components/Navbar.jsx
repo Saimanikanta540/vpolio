@@ -17,14 +17,14 @@ const Navbar = () => {
       className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border"
     >
       <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#" className="text-xl font-bold tracking-tighter">NV.</a>
+        <a href="#" className="text-xl font-bold tracking-tighter hover:scale-110 transition-transform">NV.</a>
         <div className="flex items-center gap-8">
           <div className="hidden md:flex gap-8">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
                 href={link.href} 
-                className="text-sm font-medium text-muted hover:text-foreground transition-colors"
+                className="text-xs font-bold uppercase tracking-widest text-muted hover:text-foreground transition-all"
               >
                 {link.name}
               </a>

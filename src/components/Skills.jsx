@@ -1,15 +1,47 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { 
+  Code2, 
+  Globe, 
+  Cpu, 
+  Cloud, 
+  Wrench, 
+  Database 
+} from 'lucide-react';
 
 const Skills = () => {
-  const skills = [
-    { category: 'Languages', items: ['C', 'Java', 'Python', 'JavaScript'] },
-    { category: 'Frameworks', items: ['React.js', 'Next.js', 'Express.js', 'Spring Boot'] },
-    { category: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB'] },
-    { category: 'Tools', items: ['Git', 'GitHub', 'Postman'] },
+  const skillGroups = [
+    { 
+      category: 'Languages', 
+      icon: <Code2 size={20} />,
+      items: ['Python', 'C', 'SQL'] 
+    },
+    { 
+      category: 'Web Development', 
+      icon: <Globe size={20} />,
+      items: ['HTML', 'CSS', 'React.js', 'Next.js', 'Express.js', 'REST APIs'] 
+    },
+    { 
+      category: 'Core Computer Science', 
+      icon: <Cpu size={20} />,
+      items: ['DSA', 'DBMS', 'OS'] 
+    },
+    { 
+      category: 'Cloud', 
+      icon: <Cloud size={20} />,
+      items: ['Microsoft Azure Fundamentals'] 
+    },
+    { 
+      category: 'Tools', 
+      icon: <Wrench size={20} />,
+      items: ['Git', 'GitHub', 'Jenkins', 'Linux'] 
+    },
+    { 
+      category: 'Databases', 
+      icon: <Database size={20} />,
+      items: ['MySQL', 'MongoDB'] 
+    },
   ];
-
-  const softSkills = ['Time Management', 'Team Collaboration', 'Adaptability', 'Communication'];
 
   return (
     <section id="skills" className="py-20 px-6 bg-card/30">
@@ -24,51 +56,33 @@ const Skills = () => {
             <span className="w-8 h-[2px] bg-foreground"></span> Skills
           </h2>
 
-          <div className="grid md:grid-cols-2 gap-12">
-            <div className="space-y-8">
-              {skills.map((skillGroup) => (
-                <div key={skillGroup.category}>
-                  <h3 className="text-sm font-semibold uppercase tracking-wider text-muted mb-4">
-                    {skillGroup.category}
-                  </h3>
-                  <div className="flex flex-wrap gap-3">
-                    {skillGroup.items.map((skill) => (
-                      <span 
-                        key={skill}
-                        className="px-4 py-2 rounded-lg bg-card border border-border text-sm font-medium hover:border-foreground transition-colors"
-                      >
-                        {skill}
-                      </span>
-                    ))}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {skillGroups.map((group, i) => (
+              <motion.div 
+                key={i}
+                whileHover={{ y: -5 }}
+                className="p-6 rounded-2xl bg-card border border-border hover:border-foreground/20 transition-all flex flex-col"
+              >
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2 rounded-lg bg-foreground/5 text-foreground">
+                    {group.icon}
                   </div>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-muted">
+                    {group.category}
+                  </h3>
                 </div>
-              ))}
-            </div>
-
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-muted mb-4">
-                  Soft Skills
-                </h3>
-                <div className="flex flex-wrap gap-3">
-                  {softSkills.map((skill) => (
+                <div className="flex flex-wrap gap-2 mt-auto">
+                  {group.items.map((skill) => (
                     <span 
                       key={skill}
-                      className="px-4 py-2 rounded-lg bg-card border border-border text-sm font-medium"
+                      className="px-3 py-1.5 rounded-lg bg-background border border-border text-xs font-medium hover:border-foreground transition-colors"
                     >
                       {skill}
                     </span>
                   ))}
                 </div>
-              </div>
-              
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-card to-background border border-border shadow-sm">
-                <h3 className="text-xl font-bold mb-2">Learning Daily</h3>
-                <p className="text-muted text-sm leading-relaxed">
-                  Currently exploring advanced system design patterns and cloud architecture to build more resilient applications.
-                </p>
-              </div>
-            </div>
+              </motion.div>
+            ))}
           </div>
         </motion.div>
       </div>
